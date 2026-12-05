@@ -218,10 +218,14 @@ def main(argv):
     if len(argv) >= 3:
         run(argv[1], argv[2])
         return
-    names = sorted(n for n in os.listdir("/input") if n.endswith(".in"))
+    # The harness names the case directories in the environment; the
+    # sandbox also mounts them at /input and /output.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    names = sorted(n for n in os.listdir(in_dir) if n.endswith(".in"))
     for name in names:
-        run(os.path.join("/input", name),
-            os.path.join("/output", name[:-3] + ".out"))
+        run(os.path.join(in_dir, name),
+            os.path.join(out_dir, name[:-3] + ".out"))
 
 
 if __name__ == "__main__":
